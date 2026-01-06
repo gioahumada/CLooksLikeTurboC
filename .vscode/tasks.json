@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Turbo C style check",
+      "type": "shell",
+      "command": "clang",
+      "args": [
+        "-std=c89",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-Wdeclaration-after-statement",
+        "-fsyntax-only",
+        "src/main.c"
+      ],
+      "group": "build",
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "Compile Turbo C",
+      "type": "shell",
+      "command": "clang",
+      "args": [
+        "-std=c89",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-Wdeclaration-after-statement",
+        "-o",
+        "build/main",
+        "src/main.c"
+      ],
+      "group": "build",
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "Build and Run",
+      "type": "shell",
+      "command": "mkdir -p build && clang -std=c89 -Werror -Wall -Wextra -Wdeclaration-after-statement -o build/main src/main.c && ./build/main",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    }
+  ]
+}
